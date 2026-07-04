@@ -1,0 +1,25 @@
+[package]
+name = "raftbook-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "RaftBook cluster-health advisor: a heuristic (and optional LLM) operator that reads cluster state and recommends actions, with graceful fallback."
+
+[features]
+default = []
+llm = ["dep:reqwest", "dep:serde_json"]
+
+[dependencies]
+raftbook-types = { workspace = true }
+raftbook-resilience = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }

@@ -1,0 +1,18 @@
+[package]
+name = "raftbook-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "RaftBook consensus core: a deterministic, tick-driven Raft node (leader election, log replication, commit) over a pluggable deterministic state machine (price-time matching book)."
+
+[dependencies]
+raftbook-types = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

@@ -1,0 +1,39 @@
+services:
+  raftbook-node:
+    build: .
+    image: raftbook-node:latest
+    container_name: raftbook-node
+    ports:
+      - "8082:8082"
+    environment:
+      RAFTBOOK_ADDR: 0.0.0.0:8082
+      RUST_LOG: info,raftbook=debug
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8082/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: raftbook-prometheus
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - raftbook-node
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: raftbook-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: raftbook
+      POSTGRES_PASSWORD: raftbook
+      POSTGRES_DB: raftbook
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations:/docker-entrypoint-initdb.d:ro

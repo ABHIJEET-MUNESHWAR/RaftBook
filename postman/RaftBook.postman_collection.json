@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "RaftBook",
+    "description": "GraphQL API for the RaftBook replicated, fault-tolerant matching engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] }
+      }
+    },
+    {
+      "name": "Query - apiVersion + leader + nodes",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ apiVersion leader nodes { id role term commitIndex lastApplied leader } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - nodeStatus",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query($n: Int!) { nodeStatus(nodeId: $n) { id role term votedFor lastLogIndex commitIndex } }\",\"variables\":{\"n\":0}}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - submitOrder",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($o: OrderInput!) { submitOrder(order: $o) { accepted logIndex error } }\",\"variables\":{\"o\":{\"client\":\"acct-1\",\"symbol\":\"SOL-USDC\",\"side\":\"BUY\",\"price\":1000,\"quantity\":5}}}"
+        }
+      }
+    },
+    {
+      "name": "Query - machineDigest",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query($n: Int!) { machineDigest(nodeId: $n) }\",\"variables\":{\"n\":0}}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - crashNode (failover)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($n: Int!) { crashNode(nodeId: $n) }\",\"variables\":{\"n\":0}}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - restartNode",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($n: Int!) { restartNode(nodeId: $n) }\",\"variables\":{\"n\":0}}"
+        }
+      }
+    },
+    {
+      "name": "Query - clusterHealth (AI)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ clusterHealth { summary level action } }\"}"
+        }
+      }
+    }
+  ]
+}

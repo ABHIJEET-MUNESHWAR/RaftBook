@@ -1,0 +1,40 @@
+[package]
+name = "raftbook-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "RaftBook composition root: wires a replicated cluster, adapters, advisor, and GraphQL API into an axum server with metrics, a failover demo, and graceful shutdown."
+default-run = "raftbook-node"
+
+[[bin]]
+name = "raftbook-node"
+path = "src/main.rs"
+
+[[bench]]
+name = "replication_bench"
+harness = false
+
+[dependencies]
+raftbook-types = { workspace = true }
+raftbook-core = { workspace = true }
+raftbook-ai = { workspace = true }
+raftbook-infra = { workspace = true }
+raftbook-api = { workspace = true }
+axum = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }

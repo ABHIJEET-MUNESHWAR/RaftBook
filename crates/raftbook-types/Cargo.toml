@@ -1,0 +1,16 @@
+[package]
+name = "raftbook-types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "RaftBook domain types: node ids, terms, log entries, replicated commands, and Raft RPC messages. Pure data, no I/O."
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
